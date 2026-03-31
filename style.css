@@ -1,0 +1,593 @@
+:root {
+  /* --- EXACT COLORS & GRADIENTS FROM YOUR SNIPPET --- */
+  
+  /* Main Background */
+  --bg-gradient: linear-gradient(
+    133.84deg,
+    rgba(78, 78, 78, 1) 0%,
+    rgba(51, 51, 51, 1) 19.79%,
+    rgba(26, 26, 26, 1) 100%
+  );
+
+  /* Card Background (The "Noir" Shading) */
+  --gradient-noir: linear-gradient(
+    133.84deg,
+    rgba(78, 78, 78, 1) 0%,
+    rgba(51, 51, 51, 1) 19.79%,
+    rgba(26, 26, 26, 1) 37.5%,
+    rgba(26, 26, 26, 1) 60.94%,
+    rgba(38, 38, 38, 1) 80.73%,
+    rgba(78, 78, 78, 1) 100%
+  );
+
+  /* Drop Shadow */
+  --hard-shadow: 2px 6px 15px 2px rgba(12, 10, 11, 0.8);
+
+  /* Accents */
+  --secondary-green: #6be2be;
+  --secondary-purple: #9290fe;
+  --secondary-coral: #ff7e78;
+  --secondary-orange: #ffb572;
+  --white: #ffffff;
+  --blue-text: #b1c7df;
+  --glow-orange: #d97706;
+
+  /* Fonts */
+  --font-main: "Inter", sans-serif;
+  --font-heading: "Barlow", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--white);
+  font-family: var(--font-main);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* No scrolling */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- MAIN LAYOUT --- */
+.dashboard-container {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* --- HEADER --- */
+/* --- HEADER BOX STYLE --- */
+.dashboard-header {
+    /* Layout */
+    width: 100%;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px; /* Internal spacing */
+    flex-shrink: 0;
+    z-index: 100;
+
+    /* BOX STYLING (The "Dark Border Box" Look) */
+    background: var(--gradient-noir); /* Matches your cards */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Visible Glass Border */
+    border-radius: 16px; /* Rounded corners */
+    box-shadow: var(--hard-shadow); /* Depth shadow */
+    
+    /* Separation from the content below */
+    margin-bottom: 10px; 
+}
+
+/* Ensure controls align correctly inside the box */
+.header-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    height: 100%; /* Fill height to center items */
+}
+
+/* Adjust Graph Button for Header (Remove margin-top if reused) */
+.header-controls .graph-btn {
+    margin-top: 0; /* Reset margin so it centers */
+    width: auto; /* Allow text width */
+    padding: 0 20px; /* Horizontal padding */
+    height: 40px; /* Match other buttons */
+    display: flex;
+    align-items: center;
+}
+/* Left: Logo Group */
+.header-logo {
+    display: flex; 
+    align-items: center; 
+    gap: 16px; /* Increased gap for cleaner look */
+}
+
+.logo-icon {
+    /* INCREASED SIZE HERE */
+    width: 175px; 
+    height: 175px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    
+    /* Optional: Add a subtle glow behind the logo for extra "Pro" feel */
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+}
+
+.logo-icon img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; /* Ensures logo doesn't stretch */
+}
+
+.logo-text {
+    font-family: var(--font-heading); 
+    font-size: 22px; /* Increased font size to match new logo size */
+    font-weight: 800; 
+    line-height: 1; 
+    color: var(--white); 
+    letter-spacing: 1.5px;
+}
+
+.logo-text span {
+    font-family: var(--font-main); 
+    font-size: 11px; /* Slight increase */
+    font-weight: 500; 
+    color: #bbb; 
+    letter-spacing: 3.5px; /* Wider spacing looks more premium */
+    display: block;
+    margin-top: 4px;
+}
+/* Center: Title */
+.header-title {
+    display: flex; flex-direction: column; align-items: center;
+}
+.header-title h1 {
+    font-family: var(--font-heading);
+    font-size: 42px; font-weight: 900;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 1px #e2e6f8;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+.title-glow-bar {
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--glow-orange), transparent);
+    box-shadow: 0 0 15px var(--glow-orange);
+    margin-top: 2px; border-radius: 50%;
+}
+
+/* Right: Buttons */
+.header-controls {
+    display: flex; gap: 12px; align-items: center;
+}
+
+/* Green Icon Button */
+.btn-icon-green {
+    width: 40px; height: 40px;
+    background-color: var(--secondary-green);
+    border: none; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(107, 226, 190, 0.3);
+    transition: transform 0.2s;
+}
+.btn-icon-green:hover { transform: scale(1.05); }
+
+/* Outline Buttons */
+.btn-header-outline {
+    height: 40px; padding: 0 20px;
+    background: transparent;
+    border: 1px solid var(--white);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: var(--font-main); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s ease;
+}
+.btn-header-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* --- CARD STYLING (The Shading Logic) --- */
+.card {
+  background: var(--gradient-noir);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--hard-shadow);
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+
+/* --- STATS ROW --- */
+.stats-row {
+  flex: 0 0 150px; /* Fixed Height */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.3fr;
+  gap: 20px;
+}
+
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.icon-box {
+  width: 38px; height: 38px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.green-box { background: var(--secondary-green); color: black; }
+.red-box { background: var(--secondary-coral); color: black; }
+
+.card-label {
+  font-family: var(--font-main); font-size: 14px; font-weight: 500;
+  color: var(--white); flex: 1;
+}
+
+.status-icon { font-size: 14px; }
+.green-text { color: var(--secondary-green); }
+.red-text { color: var(--secondary-coral); }
+
+.card-value.large {
+  font-family: var(--font-heading); font-size: 28px; font-weight: 600;
+  color: var(--white); margin: 5px 0;
+}
+.card-sub {
+  font-family: var(--font-heading); font-size: 14px; font-weight: 500;
+  color: var(--secondary-purple); text-transform: uppercase;
+}
+
+.dual-value {
+  display: flex; flex-direction: column; gap: 4px; margin-top: auto;
+}
+.dual-value div {
+  font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--white);
+}
+
+.coord-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: 100%; align-content: center; justify-items: center;
+  font-family: var(--font-heading); font-size: 24px; font-weight: 600;
+}
+
+/* --- CONTENT ROW --- */
+.content-row {
+  flex: 1; /* Fills remaining space */
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 2fr; /* Model | Data | Map */
+  gap: 20px;
+}
+
+/* Model Panel */
+.model-panel { background: var(--gradient-noir); }
+
+.panel-header {
+  display: flex; justify-content: space-between;
+  color: var(--white); font-family: var(--font-main); font-weight: 500; font-size: 14px;
+}
+
+.overlay-stats { margin-top: 15px; }
+.stat-line { display: flex; gap: 15px; font-size: 16px; margin-bottom: 5px; }
+.stat-line .lbl { color: var(--secondary-purple); font-family: var(--font-heading); }
+.stat-line .val { color: var(--blue-text); font-family: var(--font-heading); text-align: right; }
+
+.rocket-display {
+  flex: 1; position: relative;
+  display: flex; justify-content: center; align-items: center;
+}
+#rocket3d { position: absolute; width: 100%; height: 100%; }
+
+.graph-btn {
+  width: 100%; padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  background: linear-gradient(180deg, #1c2236, #12172a);
+  color: #ffffff;
+  font-size: 14px; font-weight: 700;
+  text-transform: uppercase; cursor: pointer;
+  margin-top: auto;
+}
+.graph-btn:hover { background: linear-gradient(180deg, #2a3352, #1a223a); }
+
+/* Data Stack */
+.data-stack { display: flex; flex-direction: column; gap: 20px; height: 100%; }
+.data-box {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 16px;
+}
+.data-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+.data-item { display: flex; justify-content: space-between; }
+.data-item .lbl { color: var(--secondary-purple); font-family: var(--font-heading); font-size: 16px; }
+.data-item .val { color: var(--blue-text); font-family: var(--font-heading); font-size: 16px; text-align: right; }
+
+/* Map Panel */
+.map-panel {
+  padding: 0; position: relative; border-radius: 18px; border: none;
+}
+#map {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 18px; opacity: 0.9;
+}
+/* --- BLINKING ANIMATION DEFINITION --- */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(124, 138, 255, 0.4);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px 0 rgba(124, 138, 255, 0.7); /* The Glow Peak */
+        border-color: #ffffff;
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(124, 138, 255, 0.4);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* --- APPLY TO BUTTON --- */
+.graph-btn {
+    /* Existing Styles (Keep these) */
+    width: 100%; 
+    padding: 10px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #1c2236, #12172a);
+    color: #ffffff;
+    font-size: 14px; 
+    font-weight: 700;
+    text-transform: uppercase; 
+    cursor: pointer;
+    margin-top: auto;
+    
+    /* NEW: Add the animation */
+    border: 1px solid #ffffff; /* Ensure border exists for animation */
+    animation: pulse-glow 2s infinite ease-in-out; /* 2s speed, loops forever */
+    transition: all 0.3s ease;
+}
+
+/* Pause animation on hover so it's easier to click */
+.graph-btn:hover {
+    animation: none;
+    background: linear-gradient(180deg, #2a3352, #1a223a);
+    box-shadow: 0 0 15px rgba(124, 138, 255, 0.8);
+    transform: scale(1.02);
+}
+
+
+
+/* =========================================
+   POPUP WINDOW STYLES
+   ========================================= */
+
+.popup-container {
+    width: 100vw;
+    height: 100vh;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: var(--bg-gradient); /* Consistent background */
+}
+
+/* --- TOP ROW (Model + Charts) --- */
+.popup-top-row {
+    flex: 1; /* Takes most of the height */
+    display: flex;
+    gap: 15px;
+    min-height: 0; /* Prevents overflow */
+}
+
+/* Left: Model Panel */
+.popup-model-panel {
+    flex: 2; /* Takes 66% width */
+    background: linear-gradient(180deg, #252629 0%, #101010 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 0; /* Remove default padding for full canvas */
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.popup-model-panel .panel-header {
+    position: absolute;
+    top: 15px; left: 15px; right: 15px;
+    z-index: 10;
+    display: flex; justify-content: space-between;
+}
+.header-text { display: flex; flex-direction: column; }
+.sub-text { font-size: 10px; color: #888; font-weight: 400; font-family: var(--font-main); }
+
+.rocket-stage {
+    width: 100%; height: 100%;
+}
+
+.model-floating-data {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 8px 24px;
+    display: flex;
+    gap: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.m-item {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: #ccc;
+    font-weight: 600;
+}
+.m-item span { color: var(--white); }
+
+/* Right: Charts Stack */
+.popup-charts-stack {
+    flex: 1; /* Takes 33% width */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.popup-chart-card {
+    flex: 1;
+    background: var(--gradient-noir);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 10px 15px;
+    display: flex; flex-direction: column;
+}
+
+.chart-wrapper {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    min-height: 0;
+}
+
+/* --- BOTTOM ROW (Commands) --- */
+.popup-bottom-row {
+    flex: 0 0 80px; /* Fixed height for command bar */
+}
+
+.command-bar {
+    width: 100%; height: 100%;
+    background: var(--gradient-noir);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.cmd-label {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--secondary-orange);
+    letter-spacing: 1px;
+}
+
+.status-steps {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.3; /* Dim by default */
+    transition: all 0.3s ease;
+}
+
+.step-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #555;
+    box-shadow: 0 0 0 2px #333;
+}
+
+.step-item span {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.step-line {
+    flex: 1;
+    height: 2px;
+    background: #333;
+    margin: 0 20px;
+}
+
+/* --- ACTIVE STATES (JS will toggle this) --- */
+.step-item.active {
+    opacity: 1;
+}
+.step-item.active .step-dot {
+    background: var(--secondary-green);
+    box-shadow: 0 0 10px var(--secondary-green);
+}
+.step-item.active span {
+    color: var(--secondary-green);
+    text-shadow: 0 0 10px rgba(107, 226, 190, 0.4);
+}
+
+
+/* --- MODEL PANEL OVERLAY STATS ADJUSTMENTS --- */
+/* --- MODAL STYLES --- */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Dim background */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-box {
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    width: 350px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    text-align: center;
+}
+
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.modal-header h3 {
+    margin: 0; color: white; font-family: "Barlow", sans-serif;
+}
+
+.close-btn {
+    background: none; border: none; color: #888; font-size: 24px; cursor: pointer;
+}
+.close-btn:hover { color: white; }
+
+.port-dropdown {
+    width: 100%;
+    padding: 10px;
+    background: #111;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: "Inter", sans-serif;
+    outline: none;
+}
+
+.modal-footer {
+    margin-top: 20px;
+    display: flex; gap: 10px; justify-content: flex-end;
+}
+
+.modal-btn {
+    padding: 8px 16px; border-radius: 6px; cursor: pointer; border: none; font-weight: bold;
+}
+.modal-btn.cancel { background: #444; color: white; }
+.modal-btn.connect { background: #6be2be; color: black; }
+.modal-btn.connect:hover { background: #5adbb5; }

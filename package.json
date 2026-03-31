@@ -1,0 +1,46 @@
+{
+  "name": "dual-html-app",
+  "version": "1.0.0",
+  "description": "Dual HTML Electron Dashboard App",
+  "author": "AGNIHOTRI AEROSPACE PVT LTD",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "@serialport/parser-readline": "^13.0.0",
+    "chart.js": "^4.5.1",
+    "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "electron": "^39.4.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.dashboard.rocket",
+    "productName": "Rocket Dashboard",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/.bin"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Rocket Dashboard"
+    }
+  }
+}

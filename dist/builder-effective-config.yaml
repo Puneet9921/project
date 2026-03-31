@@ -1,0 +1,23 @@
+directories:
+  output: dist
+  buildResources: build
+appId: com.dashboard.rocket
+productName: Rocket Dashboard
+asar: true
+files:
+  - filter:
+      - '**/*'
+      - '!node_modules/*/{CHANGELOG.md,README.md,README,readme.md}'
+      - '!node_modules/*/{test,__tests__,tests,powered-test,example,examples}'
+      - '!node_modules/.bin'
+win:
+  target: nsis
+  icon: icon.ico
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Rocket Dashboard
+electronVersion: 39.2.7
